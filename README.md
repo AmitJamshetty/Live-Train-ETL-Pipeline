@@ -34,11 +34,7 @@ This project bridges the gap between raw, messy logistics data and actionable op
 * **Challenge**: APIs often return multiple records for the same train at different sync intervals, causing "flickering" or inaccurate data on the dashboard.
 * **Solution**: I implemented a robust deduplication strategy using Window Functions. By partitioning by `train_id` and ranking by `status_update_time`, I ensured the dashboard only displays the absolute latest status, reducing data noise significantly.
 
-### **2. Visualizing "Zero" Values (On-Time Status)**
-* **Challenge**: "On Time" trains (0 mins delay) were invisible on bar charts because a value of zero has no height/length, leading to confusion about whether the data was being tracked.
-* **Solution**: Engineered a "Chart Helper" column that injects a nominal visual value (2 mins) for On-Time status. This ensures 100% visibility of the tracked fleet while maintaining mathematical accuracy in labels.
-
-### **3. Automated Data Retention & Performance**
+### **2. Automated Data Retention & Performance**
 * **Challenge**: Real-time streams lead to "storage bloat" and degraded query performance over time.
 * **Solution**: Scripted an automated cleanup policy using `DELETE` and `VACUUM` commands to prune records older than **48 hours**, keeping the workspace high-performing and cost-efficient.
 
